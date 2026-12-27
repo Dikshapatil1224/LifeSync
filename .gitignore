@@ -1,0 +1,30 @@
+﻿# Java
+*.class
+*.jar
+*.war
+target/
+
+# Node and React
+node_modules/
+dist/
+build/
+.next/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

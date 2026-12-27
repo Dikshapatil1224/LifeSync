@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: lifesync-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/lifesync_db
+    username: postgres
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration: 86400000
