@@ -1,0 +1,458 @@
+/* ==========================================================================
+   LIFESYNC MY TASKS MODULE STYLES
+   List View, Kanban Board, Filter Controls, and Task Detail Dialog
+   ========================================================================== */
+
+.ls-tasks-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- SUMMARY STRIP ---------- */
+
+.ls-task-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ls-task-stat-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-cream);
+  text-align: left;
+  transition:
+    border-color var(--duration-fast),
+    background-color var(--duration-fast),
+    transform var(--duration-fast),
+    box-shadow var(--duration-fast);
+}
+
+.ls-task-stat-chip:hover {
+  border-color: var(--color-border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-xs);
+}
+
+.ls-task-stat-chip--active {
+  border-color: var(--color-forest);
+  background: var(--color-forest-soft);
+}
+
+.ls-task-stat-chip--danger.ls-task-stat-chip--active {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.ls-task-stat-chip-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.ls-task-stat-chip strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--color-forest-deep);
+  line-height: 1.15;
+}
+
+.ls-task-stat-chip--danger strong {
+  color: #a64138;
+}
+
+.ls-task-stat-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-ivory);
+  color: var(--color-forest);
+  flex-shrink: 0;
+}
+
+.ls-task-stat-chip--danger .ls-task-stat-icon {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+/* ---------- FILTER & TOOLBAR ---------- */
+
+.ls-task-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-cream);
+}
+
+.ls-task-toolbar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.ls-task-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 210px;
+  max-width: 320px;
+  background: var(--color-ivory);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 0 10px;
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+.ls-task-search:focus-within {
+  border-color: var(--color-forest);
+  box-shadow: 0 0 0 3px rgba(36, 87, 71, 0.12);
+}
+
+.ls-task-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 8px 8px;
+  font-size: 0.84375rem;
+}
+
+.ls-task-filter-select {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-ivory);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.ls-task-toolbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- LIST VIEW ---------- */
+
+.ls-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ls-task-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-cream);
+  transition:
+    border-color var(--duration-fast),
+    box-shadow var(--duration-fast),
+    background-color var(--duration-fast);
+}
+
+.ls-task-row:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-elevated);
+  box-shadow: var(--shadow-sm);
+}
+
+.ls-task-row--overdue {
+  border-left: 4px solid var(--color-danger);
+}
+
+.ls-task-row--completed {
+  background: rgba(248, 246, 239, 0.8);
+}
+
+.ls-task-check-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-surface-elevated);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    transform var(--duration-fast);
+}
+
+.ls-task-check-btn:hover:not(:disabled) {
+  border-color: var(--color-forest);
+  transform: scale(1.05);
+}
+
+.ls-task-check-btn--done {
+  border-color: var(--color-success);
+  background: var(--color-success);
+}
+
+.ls-task-row-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ls-task-title-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-forest-deep);
+  word-break: break-word;
+}
+
+.ls-task-title-btn:hover {
+  color: var(--color-forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ls-task-title-btn--done {
+  text-decoration: line-through;
+  color: var(--color-text-secondary);
+}
+
+.ls-task-desc-preview {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ls-task-meta-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.ls-task-row-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ls-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-ivory);
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast);
+}
+
+.ls-icon-btn:hover:not(:disabled) {
+  background: var(--color-ivory-muted);
+  border-color: var(--color-border-strong);
+  color: var(--color-forest-deep);
+}
+
+.ls-icon-btn--danger:hover:not(:disabled) {
+  background: var(--color-danger-soft);
+  border-color: rgba(214, 107, 98, 0.45);
+  color: var(--color-danger);
+}
+
+/* ---------- KANBAN BOARD ---------- */
+
+.ls-kanban-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.ls-kanban-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-ivory-muted);
+  min-width: 0;
+}
+
+.ls-kanban-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+.ls-kanban-col-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--color-forest-deep);
+}
+
+.ls-kanban-col-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.ls-kanban-col-dot--PENDING { background: var(--color-text-secondary); }
+.ls-kanban-col-dot--IN_PROGRESS { background: var(--color-champagne-dark); }
+.ls-kanban-col-dot--COMPLETED { background: var(--color-success); }
+
+.ls-kanban-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ls-kanban-card {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-cream);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: box-shadow var(--duration-fast), border-color var(--duration-fast), transform var(--duration-fast);
+}
+
+.ls-kanban-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.ls-kanban-card--overdue {
+  border-top: 3px solid var(--color-danger);
+}
+
+.ls-kanban-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.ls-kanban-empty {
+  padding: 22px 14px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-border-strong);
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- DETAIL MODAL ---------- */
+
+.ls-task-detail-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-ivory);
+  border: 1px solid var(--color-border);
+}
+
+.ls-task-detail-cell span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 4px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 1120px) {
+  .ls-task-summary-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .ls-kanban-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .ls-task-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ls-task-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: flex-start;
+  }
+
+  .ls-task-row-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    padding-top: 8px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .ls-task-search {
+    max-width: none;
+    width: 100%;
+  }
+
+  .ls-task-detail-meta {
+    grid-template-columns: 1fr;
+  }
+}

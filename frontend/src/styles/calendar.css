@@ -1,0 +1,748 @@
+/* ==========================================================================
+   LIFESYNC CALENDAR & DEADLINE MANAGEMENT STYLES
+   Forest Green & Champagne asymmetric workspace, Month/Week/Day views,
+   and Upcoming Deadlines side rail
+   ========================================================================== */
+
+.ls-calendar-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------- HEADER BAR ---------- */
+
+.ls-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-cream);
+  box-shadow: var(--shadow-xs);
+}
+
+.ls-cal-nav-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ls-cal-nav-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: var(--color-ivory);
+  border: 1px solid var(--color-border);
+}
+
+.ls-cal-period-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.8vw, 1.32rem);
+  font-weight: 800;
+  color: var(--color-forest-deep);
+  margin-left: 4px;
+}
+
+/* ---------- TOOLBAR (PERIOD STATS + LEGEND) ---------- */
+
+.ls-cal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-ivory-muted);
+  border: 1px solid var(--color-border);
+}
+
+.ls-cal-stats-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ls-cal-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-cream);
+  border: 1px solid var(--color-border);
+  font-size: 0.78125rem;
+  color: var(--color-text-secondary);
+}
+
+.ls-cal-stat-pill strong {
+  color: var(--color-forest-deep);
+  font-weight: 800;
+}
+
+.ls-cal-stat-pill--danger {
+  background: var(--color-danger-soft);
+  border-color: rgba(214, 107, 98, 0.4);
+  color: #a33e36;
+}
+
+.ls-cal-stat-pill--danger strong {
+  color: #a33e36;
+}
+
+.ls-cal-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.ls-cal-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ls-cal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ls-cal-dot--high { background: var(--color-danger); }
+.ls-cal-dot--medium { background: var(--color-champagne-dark); }
+.ls-cal-dot--low { background: var(--color-sage); }
+.ls-cal-dot--done { background: var(--color-success); }
+
+/* ---------- ASYMMETRIC WORKSPACE GRID ---------- */
+
+.ls-cal-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(290px, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.ls-cal-canvas {
+  min-width: 0;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  background: var(--color-cream);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.ls-cal-filter-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--color-champagne-soft);
+  border-bottom: 1px solid rgba(201, 173, 125, 0.45);
+  color: var(--color-forest-deep);
+  font-size: 0.8125rem;
+}
+
+.ls-cal-filter-notice-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+/* ---------- EVENT CHIPS ---------- */
+
+.ls-cal-event {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  border-left-width: 3px;
+  background: var(--color-ivory);
+  color: var(--color-text-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    transform var(--duration-fast);
+}
+
+.ls-cal-event:hover {
+  background: var(--color-surface-elevated);
+  border-color: var(--color-border-strong);
+  transform: translateY(-1px);
+}
+
+.ls-cal-event--HIGH { border-left-color: var(--color-danger); }
+.ls-cal-event--MEDIUM { border-left-color: var(--color-champagne-dark); }
+.ls-cal-event--LOW { border-left-color: var(--color-sage); }
+
+.ls-cal-event--overdue {
+  background: var(--color-danger-soft);
+  color: #8f3029;
+  border-color: rgba(214, 107, 98, 0.35);
+  border-left-color: var(--color-danger);
+}
+
+.ls-cal-event--completed {
+  background: var(--color-success-soft);
+  color: var(--color-text-secondary);
+  border-left-color: var(--color-success);
+}
+
+.ls-cal-event-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ls-cal-event--completed .ls-cal-event-title {
+  text-decoration: line-through;
+}
+
+.ls-cal-event-priority-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 4px;
+  font-size: 0.625rem;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.ls-cal-event-priority-pill--HIGH {
+  background: var(--color-danger-soft);
+  color: #a33e36;
+}
+
+.ls-cal-event-priority-pill--MEDIUM {
+  background: var(--color-champagne-soft);
+  color: var(--color-champagne-deep);
+}
+
+.ls-cal-event-priority-pill--LOW {
+  background: var(--color-forest-soft);
+  color: var(--color-forest-deep);
+}
+
+/* ---------- MONTH VIEW ---------- */
+
+.ls-month-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: var(--color-forest-deep);
+  color: var(--color-champagne);
+}
+
+.ls-month-weekday {
+  padding: 10px 8px;
+  text-align: center;
+  font-size: 0.71875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ls-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: var(--color-border);
+  gap: 1px;
+}
+
+.ls-month-cell {
+  min-height: 122px;
+  padding: 8px;
+  background: var(--color-cream);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  transition: background-color var(--duration-fast);
+}
+
+.ls-month-cell:hover {
+  background: var(--color-surface-elevated);
+}
+
+.ls-month-cell:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: -2px;
+  z-index: 2;
+  background: var(--color-surface-elevated);
+}
+
+.ls-month-cell--outside {
+  background: var(--color-ivory);
+  color: var(--color-text-muted);
+}
+
+.ls-month-cell--today {
+  background: linear-gradient(180deg, rgba(232, 215, 181, 0.25) 0%, var(--color-cream) 70%);
+}
+
+.ls-month-cell--selected {
+  box-shadow: inset 0 0 0 2px var(--color-forest);
+  z-index: 1;
+}
+
+.ls-month-cell-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.ls-month-day-btn {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ls-month-day-btn:hover {
+  background: var(--color-ivory-muted);
+}
+
+.ls-month-day-btn--today {
+  background: var(--color-forest-deep);
+  color: var(--color-champagne);
+}
+
+.ls-month-day-btn--today:hover {
+  background: var(--color-forest);
+}
+
+.ls-month-add-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--duration-fast), background-color var(--duration-fast), color var(--duration-fast);
+}
+
+.ls-month-cell:hover .ls-month-add-btn,
+.ls-month-cell:focus-within .ls-month-add-btn,
+.ls-month-cell--selected .ls-month-add-btn {
+  opacity: 1;
+}
+
+.ls-month-add-btn:hover {
+  background: var(--color-forest-soft);
+  border-color: var(--color-border-strong);
+  color: var(--color-forest-deep);
+}
+
+.ls-month-events {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ls-month-more-btn {
+  border: none;
+  background: var(--color-champagne-soft);
+  color: var(--color-forest-deep);
+  border-radius: var(--radius-xs);
+  padding: 3px 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.ls-month-more-btn:hover {
+  background: var(--color-champagne);
+}
+
+/* Mobile dots + selected day agenda inside Month view */
+.ls-month-mobile-dots {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: auto;
+}
+
+.ls-month-mobile-agenda {
+  display: none;
+  padding: 16px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-ivory);
+}
+
+/* ---------- WEEK VIEW ---------- */
+
+.ls-week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: var(--color-border);
+  gap: 1px;
+}
+
+.ls-week-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  background: var(--color-cream);
+  min-width: 0;
+}
+
+.ls-week-col--today {
+  background: linear-gradient(180deg, rgba(232, 215, 181, 0.2) 0%, var(--color-cream) 45%);
+}
+
+.ls-week-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-ivory);
+}
+
+.ls-week-col--today .ls-week-col-head {
+  background: var(--color-forest-deep);
+  color: var(--color-cream);
+}
+
+.ls-week-col-body {
+  flex: 1;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ls-week-col .ls-cal-event {
+  padding: 4px 5px;
+  gap: 4px;
+}
+
+.ls-week-day-btn {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border-radius: var(--radius-xs);
+  color: inherit;
+}
+
+.ls-week-day-btn:focus-visible,
+.ls-week-head-add-btn:focus-visible,
+.ls-week-empty-btn:focus-visible,
+.ls-week-add-btn:focus-visible,
+.ls-month-day-btn:focus-visible,
+.ls-month-add-btn:focus-visible,
+.ls-month-more-btn:focus-visible,
+.ls-cal-event:focus-visible,
+.ls-deadline-nav-item:focus-visible,
+.ls-deadline-more-btn:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 2px;
+}
+
+.ls-week-col--today .ls-week-day-btn:focus-visible,
+.ls-week-col--today .ls-week-head-add-btn:focus-visible {
+  outline-color: var(--color-champagne);
+}
+
+.ls-week-empty-btn {
+  margin: auto 0;
+  width: 100%;
+  padding: 14px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--color-border-strong);
+  background: transparent;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.ls-week-empty-btn:hover {
+  background: var(--color-ivory);
+  border-color: var(--color-forest);
+  color: var(--color-forest-deep);
+}
+
+.ls-week-add-btn {
+  margin-top: auto;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: var(--radius-xs);
+  border: 1px dashed var(--color-border);
+  background: transparent;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.ls-week-add-btn:hover {
+  background: var(--color-forest-soft);
+  border-color: var(--color-forest);
+  color: var(--color-forest-deep);
+}
+
+/* ---------- DAY VIEW ---------- */
+
+.ls-day-view {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ls-day-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--color-forest-deep);
+  color: var(--color-cream);
+}
+
+.ls-day-hero h3 {
+  color: var(--color-cream);
+  font-size: 1.15rem;
+}
+
+.ls-day-hero p {
+  font-size: 0.8125rem;
+  color: rgba(255, 253, 248, 0.76);
+  margin-top: 2px;
+}
+
+.ls-day-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--color-forest-deep);
+  margin-bottom: 10px;
+}
+
+.ls-day-agenda-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ls-day-agenda-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  border-left-width: 4px;
+  background: var(--color-surface-elevated);
+}
+
+.ls-day-agenda-item--HIGH { border-left-color: var(--color-danger); }
+.ls-day-agenda-item--MEDIUM { border-left-color: var(--color-champagne-dark); }
+.ls-day-agenda-item--LOW { border-left-color: var(--color-sage); }
+.ls-day-agenda-item--overdue { background: rgba(251, 233, 231, 0.45); }
+.ls-day-agenda-item--completed {
+  background: var(--color-ivory);
+  border-left-color: var(--color-success);
+}
+
+/* ---------- UPCOMING DEADLINES RAIL ---------- */
+
+.ls-deadlines-rail {
+  position: sticky;
+  top: calc(var(--topbar-height) + 18px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ls-deadline-group-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+}
+
+.ls-deadline-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-ivory);
+  text-align: left;
+  transition:
+    border-color var(--duration-fast),
+    background-color var(--duration-fast),
+    transform var(--duration-fast);
+}
+
+.ls-deadline-nav-item:hover {
+  border-color: var(--color-forest);
+  background: var(--color-surface-elevated);
+  transform: translateX(2px);
+}
+
+.ls-deadline-nav-item--overdue {
+  background: var(--color-danger-soft);
+  border-color: rgba(214, 107, 98, 0.35);
+}
+
+.ls-deadline-more-btn {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--color-border-strong);
+  background: var(--color-champagne-soft);
+  color: var(--color-forest-deep);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast);
+}
+
+.ls-deadline-more-btn:hover {
+  background: var(--color-champagne);
+  border-color: var(--color-forest);
+}
+
+/* ---------- RESPONSIVE BREAKPOINTS ---------- */
+
+@media (max-width: 1180px) {
+  .ls-cal-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-deadlines-rail {
+    position: static;
+  }
+
+  .ls-week-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ls-week-col {
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 720px) {
+  .ls-cal-header {
+    padding: 12px 14px;
+  }
+
+  .ls-month-cell {
+    min-height: 62px;
+    padding: 6px 4px;
+    align-items: center;
+  }
+
+  .ls-month-cell-top {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ls-month-add-btn,
+  .ls-month-events {
+    display: none;
+  }
+
+  .ls-month-mobile-dots {
+    display: flex;
+  }
+
+  .ls-month-mobile-agenda {
+    display: block;
+  }
+
+  .ls-week-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-week-col {
+    min-height: auto;
+  }
+
+  .ls-day-view {
+    padding: 16px 14px;
+  }
+
+  .ls-day-agenda-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

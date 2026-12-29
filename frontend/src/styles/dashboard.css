@@ -1,0 +1,462 @@
+/* ==========================================================================
+   LIFESYNC DASHBOARD STYLES
+   Asymmetric, varied visual sections using Forest Green + Champagne tokens
+   ========================================================================== */
+
+.ls-dash-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---------- PARTIAL DATA WARNING ---------- */
+
+.ls-partial-alert {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(214, 166, 91, 0.55);
+  background: var(--color-champagne-soft);
+  color: var(--color-forest-deep);
+}
+
+.ls-partial-alert-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+  font-size: 0.84375rem;
+}
+
+.ls-partial-alert-list {
+  margin: 4px 0 4px 18px;
+  padding: 0;
+  color: var(--color-text-primary);
+  font-size: 0.8125rem;
+}
+
+.ls-partial-alert-note {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.ls-partial-inline-note {
+  margin-bottom: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-champagne-soft);
+  color: var(--color-forest-deep);
+  font-size: 0.75rem;
+}
+
+/* ---------- WELCOME HERO ---------- */
+
+.ls-dash-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ls-dash-date-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ls-dash-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--color-champagne-soft);
+  border: 1px solid rgba(201, 173, 125, 0.45);
+  color: var(--color-forest-deep);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.ls-dash-hero h1 {
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  font-weight: 800;
+  color: var(--color-forest-deep);
+}
+
+.ls-dash-hero h1 span {
+  color: var(--color-champagne-dark);
+}
+
+.ls-dash-hero-sub {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  max-width: 64ch;
+}
+
+.ls-dash-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- SECTION HEADER ---------- */
+
+.ls-section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ls-section-bar h2 {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-forest-deep);
+}
+
+.ls-section-bar p {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- YOUR LIFE AT A GLANCE (ASYMMETRIC 2-ZONE) ---------- */
+
+.ls-glance-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.95fr) minmax(320px, 1.35fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.ls-glance-anchor {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ls-glance-ring-row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.ls-glance-legend {
+  flex: 1;
+  min-width: 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ls-glance-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.84375rem;
+  color: rgba(255, 253, 248, 0.86);
+}
+
+.ls-glance-legend-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ls-glance-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ls-stacked-bar {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ls-stacked-seg {
+  height: 100%;
+  transition: width 400ms var(--ease-standard);
+}
+
+/* Compact 4-metric ribbon inside right glance panel */
+.ls-metric-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ls-metric-cell {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-ivory);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ls-metric-cell-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.ls-metric-cell strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-forest-deep);
+  line-height: 1.15;
+}
+
+.ls-metric-cell--danger {
+  background: var(--color-danger-soft);
+  border-color: rgba(214, 107, 98, 0.35);
+}
+
+.ls-metric-cell--danger strong {
+  color: #a64138;
+}
+
+.ls-chart-wrap {
+  width: 100%;
+  height: 210px;
+}
+
+/* ---------- OPERATIONAL SPLIT (DEADLINES TIMELINE + PRIORITY QUEUE) ---------- */
+
+.ls-ops-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 20px;
+}
+
+.ls-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 20px;
+}
+
+.ls-timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--color-border);
+}
+
+.ls-timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-ivory);
+  transition: border-color var(--duration-fast), background-color var(--duration-fast);
+}
+
+.ls-timeline-item:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-elevated);
+}
+
+.ls-timeline-node {
+  position: absolute;
+  left: -20px;
+  top: 17px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid var(--color-cream);
+  box-shadow: 0 0 0 1px var(--color-border-strong);
+}
+
+.ls-timeline-node--overdue { background: var(--color-danger); }
+.ls-timeline-node--today,
+.ls-timeline-node--soon { background: var(--color-warning); }
+.ls-timeline-node--upcoming { background: var(--color-forest); }
+.ls-timeline-node--none { background: var(--color-sage); }
+
+.ls-priority-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ls-priority-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-cream);
+}
+
+.ls-status-select {
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-ivory);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  color: var(--color-forest-deep);
+}
+
+/* ---------- DOCUMENTS & ACTIVITY SPLIT ---------- */
+
+.ls-lower-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 20px;
+}
+
+.ls-doc-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.ls-doc-stat-pill {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-ivory);
+  border: 1px solid var(--color-border);
+}
+
+.ls-doc-stat-pill span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+}
+
+.ls-doc-stat-pill strong {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  color: var(--color-forest-deep);
+}
+
+.ls-doc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ls-doc-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ls-doc-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-forest-soft);
+  color: var(--color-forest);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.ls-activity-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ls-activity-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* ---------- PROTOTYPE PREVIEW STRIP ---------- */
+
+.ls-proto-band {
+  border-radius: var(--radius-xl);
+  border: 1px dashed var(--color-champagne-dark);
+  background: linear-gradient(135deg, rgba(232, 215, 181, 0.22), rgba(255, 253, 248, 0.85));
+  padding: 22px;
+}
+
+.ls-proto-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 1180px) {
+  .ls-glance-grid,
+  .ls-ops-grid,
+  .ls-lower-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .ls-metric-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ls-proto-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-doc-stat-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-priority-row,
+  .ls-timeline-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
